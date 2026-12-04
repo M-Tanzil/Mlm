@@ -3,3 +3,5 @@ client/dist/
 .env
 .env.*
 !.env.example
+private/
+uploads/
