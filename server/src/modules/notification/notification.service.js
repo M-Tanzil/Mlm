@@ -9,6 +9,8 @@ export const TEMPLATES = {
   ORDER_DELIVERED: { channels: ['INAPP'], subject: 'Order {{order_no}} delivered', body: 'Hello {{name}}, order {{order_no}} was delivered.' },
   SCHEME_QUALIFIED: { channels: ['INAPP', 'EMAIL'], subject: 'You qualified for {{scheme}}', body: 'Congratulations {{name}}! You qualified for {{scheme}}. Reward: {{reward}}.' },
   TICKET_RESOLVED: { channels: ['INAPP', 'EMAIL'], subject: 'Ticket #{{ticket_id}} resolved', body: 'Your ticket "{{subject}}" was marked resolved. Reply on it in your panel if you still need help.' },
+  KYC_APPROVED: { channels: ['INAPP', 'EMAIL'], subject: 'Your KYC is approved', body: 'Hello {{name}}, your KYC is approved. You are eligible for payouts.' },
+  KYC_REJECTED: { channels: ['INAPP', 'EMAIL'], subject: 'KYC document needs attention', body: 'Hello {{name}}, your {{document}} was rejected: {{reason}}. Please upload it again from My KYC.' },
   TICKET_REPLY: { channels: ['INAPP', 'EMAIL'], subject: 'Reply on your ticket #{{ticket_id}}', body: 'Support replied to "{{subject}}". Open Support in your panel to read it.' },
 };
 

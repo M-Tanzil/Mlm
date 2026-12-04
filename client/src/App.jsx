@@ -27,13 +27,23 @@ import SupportDeskPage from './features/support/SupportDeskPage.jsx';
 import MySupportPage from './features/support/MySupportPage.jsx';
 import AnnouncementsPage from './features/announcements/AnnouncementsPage.jsx';
 import NewsPage from './features/announcements/NewsPage.jsx';
+import PackagesPage from './features/packages/PackagesPage.jsx';
+import JoinForm from './features/members/JoinForm.jsx';
+import MembersPage from './features/members/MembersPage.jsx';
+import { EpinsPage, MyEpinsPage } from './features/epin/EpinPages.jsx';
+import { MyKycPage, KycReviewPage } from './features/kyc/KycPages.jsx';
 
 const adminLinks = [
   { to: '/admin', label: 'Dashboard' },
   { to: '/admin/network', label: 'Network Tree' },
+  { to: '/admin/members', label: 'Members' },
+  { to: '/admin/join', label: 'Add Member' },
+  { to: '/admin/kyc', label: 'KYC Review' },
   { to: '/admin/orders', label: 'Orders & Dispatch' },
   { to: '/admin/joining-packages', label: 'Joining Packages' },
   { to: '/admin/schemes', label: 'Schemes & Achievements' },
+  { to: '/admin/packages', label: 'Package Master' },
+  { to: '/admin/epins', label: 'e-PINs' },
   { to: '/admin/notifications', label: 'Email & SMS' },
   { to: '/admin/support', label: 'Support Tickets' },
   { to: '/admin/announcements', label: 'Announcements' },
@@ -53,6 +63,10 @@ const adminLinks = [
 const distLinks = [
   { to: '/distributor', label: 'My Desktop' },
   { to: '/distributor/network', label: 'Network' },
+  { to: '/distributor/team', label: 'My Team' },
+  { to: '/distributor/join', label: 'Add Member' },
+  { to: '/distributor/epins', label: 'My e-PINs' },
+  { to: '/distributor/kyc', label: 'My KYC' },
   { to: '/distributor/achievements', label: 'My Achievements' },
   { to: '/distributor/news', label: 'News' },
   { to: '/distributor/support', label: 'My Support' },
@@ -82,7 +96,12 @@ export default function App() {
         <ProtectedRoute roles={['SUPER_ADMIN', 'ADMIN']}><PanelLayout title="Admin Panel" links={adminLinks} /></ProtectedRoute>}>
         <Route index element={<AdminDashboard />} />
         <Route path="network" element={<NetworkTree />} />
+        <Route path="members" element={<MembersPage />} />
+        <Route path="join" element={<JoinForm />} />
+        <Route path="kyc" element={<KycReviewPage />} />
         <Route path="orders" element={<OrdersPage />} />
+        <Route path="packages" element={<PackagesPage />} />
+        <Route path="epins" element={<EpinsPage />} />
         <Route path="joining-packages" element={<JoiningPackagesPage />} />
         <Route path="schemes" element={<SchemesPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
@@ -105,6 +124,10 @@ export default function App() {
         <ProtectedRoute roles={['DISTRIBUTOR']}><PanelLayout title="Distributor" links={distLinks} /></ProtectedRoute>}>
         <Route index element={<DistributorHome />} />
         <Route path="network" element={<NetworkTree />} />
+        <Route path="team" element={<MembersPage />} />
+        <Route path="join" element={<JoinForm />} />
+        <Route path="epins" element={<MyEpinsPage />} />
+        <Route path="kyc" element={<MyKycPage />} />
         <Route path="achievements" element={<MyAchievementsPage />} />
         <Route path="news" element={<NewsPage />} />
         <Route path="support" element={<MySupportPage />} />
